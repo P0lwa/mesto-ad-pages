@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Mesto</title>
+    <script type="module" crossorigin src="./assets/index-DA1z-58u.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-3kjz3HEB.css">
+  </head>
+  <body class="page">
+    <div class="page__content">
+      <header class="header page__section">
+        <img
+          src="./assets/logo-C_QQpFK1.svg"
+          alt="Логотип проекта место"
+          class="logo header__logo"
+        />
+      </header>
+      <main class="content"><p class="project-status page__section" role="status"></p>
+        <section class="profile page__section">
+          <button type="button" class="profile__image" data-i18n-label="avatar"
+            style="background-image: url('./assets/avatar-jDl9RI_U.jpg')"
+          ></button>
+          <div class="profile__info">
+            <h1 class="profile__title">Жак-Ив Кусто</h1>
+            <button class="profile__edit-button" data-i18n-label="edit" type="button"></button>
+            <p class="profile__description">Исследователь океана</p>
+          </div>
+          <button class="profile__add-button" data-i18n-label="new" type="button"></button>
+        </section>
+        <div class="project-controls page__section">
+          <button type="button" class="profile__language" data-i18n-label="language">EN</button>
+          <button type="button" class="profile__connect" data-i18n="connect">Подключить Mesto</button>
+        </div>
+        <section class="places page__section">
+          <ul class="places__list"></ul>
+        </section>
+      </main>
+      <footer class="footer page__section">
+        <p class="footer__copyright">© 2025 Mesto Russia</p>
+      </footer>
+
+      <div class="popup popup_type_edit">
+        <div class="popup__content">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" data-i18n="edit">Редактировать профиль</h3>
+          <form class="popup__form" name="edit-profile" novalidate data-validate>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-name"
+                id="user-name"
+                class="popup__input popup__input_type_name"
+                placeholder="Имя" data-i18n-placeholder="name"
+                required
+                aria-describedby="user-name-error"
+                minlength="2"
+                maxlength="40"
+                pattern="[A-Za-zА-Яа-яЁё \-]+"
+                data-i18n-error="letters" data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span class="popup__error" id="user-name-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="user-description"
+                id="user-description"
+                class="popup__input popup__input_type_description"
+                placeholder="Занятие" data-i18n-placeholder="description"
+                required
+                aria-describedby="user-description-error"
+                minlength="2"
+                maxlength="200"
+              />
+              <span class="popup__error" id="user-description-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <span data-i18n="language">Язык интерфейса</span>
+              <input class="popup__input" type="text" id="user-language" name="user-language"
+                pattern="^(ru|en)$" required aria-describedby="user-language-error"
+                data-i18n-error="languageError" data-error-message="Код языка: ru или en" />
+              <span class="popup__error" id="user-language-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled data-i18n="save"
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup popup_type_new-card">
+        <div class="popup__content">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" data-i18n="new">Новое место</h3>
+          <form class="popup__form" name="new-place" novalidate data-validate>
+            <label class="popup__label">
+              <input
+                type="text"
+                name="place-name"
+                id="place-name"
+                class="popup__input popup__input_type_card-name"
+                placeholder="Название" data-i18n-placeholder="place"
+                required
+                aria-describedby="place-name-error"
+                minlength="2"
+                maxlength="30"
+                pattern="[A-Za-zА-Яа-яЁё \-]+"
+                data-i18n-error="letters" data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+              />
+              <span class="popup__error" id="place-name-error" aria-live="polite"></span>
+            </label>
+            <label class="popup__label">
+              <input
+                type="url"
+                name="place-link"
+                id="place-link"
+                class="popup__input popup__input_type_url"
+                placeholder="Ссылка на картинку" data-i18n-placeholder="link"
+                required
+                aria-describedby="place-link-error"
+              />
+              <span class="popup__error" id="place-link-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled data-i18n="create"
+            >
+              Создать
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup popup_type_image">
+        <div class="popup__content popup__content_content_image">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <img src="" alt="" class="popup__image" />
+          <p class="popup__caption"></p>
+        </div>
+      </div>
+
+      <div class="popup popup_type_remove-card">
+        <div class="popup__content">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" data-i18n="confirm">Удалить карточку?</h3>
+          <form class="popup__form">
+            <button class="button popup__button" type="submit" data-i18n="remove">Удалить</button>
+          </form>
+        </div>
+      </div>
+      <div class="popup popup_type_connect">
+        <div class="popup__content">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" data-i18n="connect">Подключить Mesto</h3>
+          <form class="popup__form">
+            <label class="popup__label">
+              <span data-i18n="group">Идентификатор группы</span>
+              <input class="popup__input" name="group" required autocomplete="off" />
+            </label>
+            <label class="popup__label">
+              <span data-i18n="token">Токен Практикума</span>
+              <input class="popup__input" name="token" type="password" required autocomplete="off" />
+            </label>
+            <button type="submit" class="button popup__button" data-i18n="connect">Подключить Mesto</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="popup popup_type_edit-avatar">
+        <div class="popup__content">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" data-i18n="avatar">Обновить аватар</h3>
+          <form class="popup__form" name="edit-avatar" novalidate data-validate>
+            <label class="popup__label">
+              <input
+                type="url"
+                name="user-avatar"
+                id="user-avatar"
+                class="popup__input popup__input_type_avatar"
+                placeholder="Ссылка на изображение" data-i18n-placeholder="avatarLink"
+                required
+                aria-describedby="user-avatar-error"
+              />
+              <span class="popup__error" id="user-avatar-error" aria-live="polite"></span>
+            </label>
+            <button
+              type="submit"
+              class="button popup__button popup__button_disabled"
+              disabled data-i18n="save"
+            >
+              Сохранить
+            </button>
+          </form>
+        </div>
+      </div>
+
+<!--      <div class="popup popup_type_info">-->
+<!--        <div class="popup__content popup__content_content_info">-->
+<!--          <button type="button" class="popup__close" data-i18n-label="close"></button>-->
+<!--          <h3 class="popup__title"></h3>-->
+<!--          <dl class="popup__info"></dl>-->
+
+<!--          <h4 class="popup__text"></h4>-->
+<!--          <ul class="popup__list"></ul>-->
+<!--        </div>-->
+<!--      </div>-->
+    </div>
+
+
+    <template id="card-template">
+      <li class="places__item card">
+        <img class="card__image" src="" alt="" />
+        <div class="card__control">
+          <!--<button type="button" class="card__control-button card__control-button_type_info"></button>-->
+          <button type="button" class="card__control-button card__control-button_type_delete" data-i18n-label="remove"></button>
+        </div>
+        <div class="card__description">
+          <h2 class="card__title"></h2>
+          <div class="card__likes">
+            <button type="button" class="card__like-button" data-i18n-label="like"></button>
+            <p class="card__like-count">0</p>
+          </div>
+        </div>
+      </li>
+    </template>
+
+<!--    <template id="popup-info-definition-template">-->
+<!--      <div class="popup__info-item">-->
+<!--        <dt class="popup__info-term"></dt>-->
+<!--        <dd class="popup__info-description"></dd>-->
+<!--      </div>-->
+<!--    </template>-->
+
+<!--    <template id="popup-info-user-preview-template">-->
+<!--      <li class="popup__list-item popup__list-item_type_badge"></li>-->
+<!--    </template>-->
+  </body>
+</html>
