@@ -8,17 +8,19 @@
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Mesto</title>
-    <script type="module" crossorigin src="./assets/index-DF4MnbcE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index--eqOORRG.css">
+    <script type="module" crossorigin src="./assets/index-D7Svl-Zr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-WPcyp1lu.css">
   </head>
   <body class="page">
     <div class="page__content">
       <header class="header page__section">
+        <button type="button" class="header__statistics" data-i18n-label="galleryStats">
         <img
           src="./assets/logo-C_QQpFK1.svg"
           alt="Логотип Mesto" data-i18n-alt="logo"
           class="logo header__logo"
         />
+        </button>
       </header>
       <main class="content"><p class="project-status page__section" role="status"></p>
         <section class="profile page__section">
@@ -157,6 +159,23 @@
           </form>
         </div>
       </div>
+      <div class="popup popup_type_info">
+        <div class="popup__content popup__content_content_info" role="dialog" aria-labelledby="statistics-title" aria-modal="true">
+          <button type="button" class="popup__close" data-i18n-label="close"></button>
+          <h3 class="popup__title" id="statistics-title"></h3>
+          <div class="popup__statistics">
+            <dl class="popup__info"></dl>
+            <section class="popup__statistics-people">
+              <h4 class="popup__text"></h4>
+              <ul class="popup__list"></ul>
+            </section>
+            <section class="popup__statistics-popular" hidden>
+              <h4 class="popup__text" data-i18n="popularCards">Популярные карточки</h4>
+              <ul class="popup__list"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
       <div class="popup popup_type_connect">
         <div class="popup__content">
           <button type="button" class="popup__close" data-i18n-label="close"></button>
@@ -210,6 +229,7 @@
       <li class="places__item card">
         <img class="card__image" src="" alt="" />
         <div class="card__control">
+          <button type="button" class="card__control-button card__control-button_type_info" data-i18n-label="cardStats"></button>
           <button type="button" class="card__control-button card__control-button_type_delete" data-i18n-label="remove"></button>
         </div>
         <div class="card__description">
@@ -220,6 +240,15 @@
           </div>
         </div>
       </li>
+    </template>
+    <template id="popup-info-definition-template">
+      <div class="popup__info-item">
+        <dt class="popup__info-term"></dt>
+        <dd class="popup__info-description"></dd>
+      </div>
+    </template>
+    <template id="popup-info-user-preview-template">
+      <li class="popup__list-item popup__list-item_type_badge"></li>
     </template>
   </body>
 </html>
